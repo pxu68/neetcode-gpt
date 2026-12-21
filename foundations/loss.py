@@ -11,7 +11,7 @@ class Solution:
         # return round(your_answer, 4)
         eps = 1e-7
         y_pred = np.clip(y_pred, eps, 1 - eps)
-        L = (-1/len(y_true)) * np.sum(np.multiply(y_true, np.log(y_pred)) + np.multiply(1 - y_true, np.log(1 - y_pred)))
+        L = -np.mean(np.multiply(y_true, np.log(y_pred)) + np.multiply(1 - y_true, np.log(1 - y_pred)))
         return round(L, 4)
 
     def categorical_cross_entropy(self, y_true: NDArray[np.float64], y_pred: NDArray[np.float64]) -> float:
